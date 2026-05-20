@@ -1,0 +1,65 @@
+
+type uery {
+    # Hämta kombinerad fordonsvy - ett enda anrop ger all data
+    fleetView(truckId: String!): FleetView
+
+    # Hämta bara lastbilsdata
+    truck(id: String!): Truck
+
+    # Hämta bara förardata
+    driver(id: String!): Driver
+
+    # Hämta bara GPS-data
+    gpsData(truckId: String!): GpsData
+}
+
+# Kombinerad vy - klienten väljer vilka delar den behöver
+type FleetView {
+    truck: Truck
+    driver: Driver
+    gps: GpsData
+}
+
+# Lastbilsdata
+type Truck {
+    id: String
+    registrationNumber: String
+    brand: String
+    model: String
+    batteryLevel: Int
+    status: String
+    mileage: Int
+    lastService: String
+    ownerId: String
+    driverId: String
+}
+
+# Förardata
+type Driver {
+    id: String
+    firstName: String
+    lastName: String
+    licenseNumber: String
+    licenseType: String
+    nationality: String
+    phoneNumber: String
+    email: String
+    yearsExperience: Int
+    status: String
+    currentTruckId: String
+}
+
+# GPS-positionsdata
+type GpsData {
+    id: String
+    truckId: String
+    latitude: Float
+    longitude: Float
+    speed: Float
+    direction: String
+    currentCity: String
+    currentCountry: String
+    timestamp: String
+    distanceToDestination: Float
+    estimatedArrival: String
+}
